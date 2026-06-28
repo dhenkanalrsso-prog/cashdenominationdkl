@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-ip-red: #d9232d;
+  --color-ip-yellow: #ffdf00;
+  --color-ip-dark-blue: #1e293b;
+  --color-agent-purple: #7c3aed;
+  --color-success-green: #16a34a;
+  --color-danger-red: #dc2626;
+  --color-excel-green: #15803d;
+  --color-pdf-orange: #ea580c;
+}
+
+/* Hide spin buttons for numeric inputs */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* Custom CSS Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Print Overrides */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm 8mm 10mm;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+    font-size: 11px !important;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+  
+  .calculator-card {
+    border: none !important;
+    box-shadow: none !important;
+  }
+  
+  .card-content {
+    padding: 0 !important;
+  }
+  
+  input {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    text-align: right !important;
+  }
+
+  /* Force Side-by-Side Dual Column Layout for Print */
+  .desktop-split-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 16px !important;
+    width: 100% !important;
+    margin-top: 10px !important;
+    page-break-inside: avoid !important;
+  }
+
+  .left-panel, .right-panel {
+    display: block !important;
+    width: 50% !important;
+    flex: 1 1 50% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  /* Compact rows inside tables for printing */
+  .divide-y > * + * {
+    border-top-width: 1px !important;
+    border-color: #e2e8f0 !important;
+  }
+
+  .divide-y > div {
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    background: transparent !important;
+  }
+
+  /* Force side-by-side reconciliation boxes */
+  .bottom-summary-section {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 16px !important;
+    width: 100% !important;
+    margin-top: 12px !important;
+    page-break-inside: avoid !important;
+  }
+
+  .summary-column-group, .verification-status-box {
+    width: 50% !important;
+    flex: 1 1 50% !important;
+    margin-top: 0 !important;
+  }
+
+  .summary-display-box, .verification-status-box {
+    border: 1px solid #94a3b8 !important;
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+    border-radius: 12px !important;
+    padding: 10px 14px !important;
+    box-shadow: none !important;
+  }
+
+  .verification-status-box {
+    height: auto !important;
+    min-height: 0 !important;
+    justify-content: center !important;
+  }
+
+  /* Ink-safe text colors and scales */
+  .box-label, .status-title {
+    color: #475569 !important;
+    font-size: 10px !important;
+    font-weight: bold !important;
+  }
+
+  .box-amount {
+    font-size: 18px !important;
+    color: #0f172a !important;
+  }
+
+  /* Make sure table header tags print beautifully */
+  .table-header {
+    background-color: #f1f5f9 !important;
+    color: #334155 !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    font-weight: bold !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "India Post Cash & Agent Verification",
+  "description": "Official style cash denomination calculator and agent paper schedule matcher for India Post offices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
